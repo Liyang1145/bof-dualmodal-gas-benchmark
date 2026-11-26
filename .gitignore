@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.xlsb
+*.7z
+*.zip
+*.npz
+.env
+*.token

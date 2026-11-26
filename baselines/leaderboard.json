@@ -1,0 +1,416 @@
+[
+  {
+    "id": "codex_challenger_v2",
+    "name": "Codex Challenger v2 (8-Stage Two-Gas GP + Analogue Stack)",
+    "team": "Codex Challenger",
+    "category": "Open Heavy Stack",
+    "uses_optics": true,
+    "uses_o2": true,
+    "n_submodels": 79,
+    "n_stage_knots": 8,
+    "latency_ms_per_frame": 4.5,
+    "track_a_row_mae": [
+      1.554,
+      4.137
+    ],
+    "track_a_heat_mae": [
+      1.577,
+      4.109
+    ],
+    "track_b_row_mae": [
+      0.972,
+      2.521
+    ],
+    "track_b_heat_mae": [
+      0.984,
+      2.518
+    ],
+    "fast_ramp_b_mae": [
+      1.003,
+      2.337
+    ],
+    "gas_fresh_b_mae": [
+      0.977,
+      2.469
+    ],
+    "att5_b_mae": [
+      1.27,
+      2.825
+    ],
+    "phase_shift_b_mae": [
+      0.995,
+      2.569
+    ],
+    "held_batch_b_mae": [
+      1.117,
+      2.775
+    ],
+    "no_optics_track_a_mae": [
+      1.751,
+      4.338
+    ],
+    "notes": "Current Track B accuracy leader (8/10 heats over Neon O2+KF, CO p=0.012, CO2 p=0.068). Heavy 79-candidate x 8-stage stack (not Occam-eligible).",
+    "score": {
+      "qualified": true,
+      "ccs": 62.31,
+      "occam_eligible": false,
+      "effective_complexity": 632,
+      "nmae_track_a": 0.7644,
+      "nmae_track_b": 0.4717,
+      "optical_nmae_gain_track_a": 0.0633,
+      "breakdown": {
+        "D1_track_a_25": 15.56,
+        "D2_track_b_35": 26.41,
+        "D3_robustness_20": 15.06,
+        "D4_optical_value_10": 5.28,
+        "D5_parsimony_10": 0.0
+      },
+      "d3_detail": {
+        "fast_ramp_5": 4.07,
+        "gas_fresh_5": 3.89,
+        "att5_drop_frame_5": 3.45,
+        "shift_and_batch_5": 3.64
+      }
+    }
+  },
+  {
+    "id": "codex_optical_clock_v2",
+    "name": "Codex Optical+Clock Stage-GP (No O2 Value)",
+    "team": "Codex Challenger",
+    "category": "Optical + Clock",
+    "uses_optics": true,
+    "uses_o2": false,
+    "n_submodels": 79,
+    "n_stage_knots": 8,
+    "latency_ms_per_frame": 4.2,
+    "track_a_row_mae": [
+      1.543,
+      4.087
+    ],
+    "track_a_heat_mae": [
+      1.561,
+      4.079
+    ],
+    "track_b_row_mae": [
+      0.986,
+      2.557
+    ],
+    "track_b_heat_mae": [
+      1.001,
+      2.577
+    ],
+    "fast_ramp_b_mae": [
+      1.032,
+      2.411
+    ],
+    "gas_fresh_b_mae": [
+      0.996,
+      2.528
+    ],
+    "att5_b_mae": [
+      1.28,
+      2.88
+    ],
+    "phase_shift_b_mae": null,
+    "held_batch_b_mae": null,
+    "no_optics_track_a_mae": [
+      1.756,
+      4.347
+    ],
+    "notes": "Removes O2 numeric value/flow; keeps forward clock + family + flame spectra. Demonstrates clear Track A optical gain (-0.213 / -0.260 m^3/s vs clock+family).",
+    "score": {
+      "qualified": true,
+      "ccs": 61.69,
+      "occam_eligible": false,
+      "effective_complexity": 632,
+      "nmae_track_a": 0.7573,
+      "nmae_track_b": 0.48,
+      "optical_nmae_gain_track_a": 0.0729,
+      "breakdown": {
+        "D1_track_a_25": 15.81,
+        "D2_track_b_35": 26.0,
+        "D3_robustness_20": 13.81,
+        "D4_optical_value_10": 6.07,
+        "D5_parsimony_10": 0.0
+      },
+      "d3_detail": {
+        "fast_ramp_5": 3.99,
+        "gas_fresh_5": 3.82,
+        "att5_drop_frame_5": 3.4,
+        "shift_and_batch_5": 2.6
+      }
+    }
+  },
+  {
+    "id": "neon_o2_ou_kalman",
+    "name": "Neon O2_Curve + OU-Kalman",
+    "team": "Liyang / NeonCat",
+    "category": "Process-Only Lean",
+    "uses_optics": false,
+    "uses_o2": true,
+    "n_submodels": 2,
+    "n_stage_knots": 1,
+    "latency_ms_per_frame": 0.05,
+    "track_a_row_mae": [
+      1.678,
+      4.426
+    ],
+    "track_a_heat_mae": [
+      1.694,
+      4.418
+    ],
+    "track_b_row_mae": [
+      1.068,
+      2.768
+    ],
+    "track_b_heat_mae": [
+      1.079,
+      2.792
+    ],
+    "fast_ramp_b_mae": [
+      1.125,
+      2.678
+    ],
+    "gas_fresh_b_mae": [
+      1.074,
+      2.743
+    ],
+    "att5_b_mae": [
+      1.314,
+      3.444
+    ],
+    "phase_shift_b_mae": [
+      1.071,
+      2.803
+    ],
+    "held_batch_b_mae": [
+      1.178,
+      2.974
+    ],
+    "no_optics_track_a_mae": [
+      1.678,
+      4.426
+    ],
+    "notes": "Ultra-lean 2-component reference baseline (Exact OU variance: 1.070 / 2.776 m^3/s). Occam baseline reference.",
+    "score": {
+      "qualified": true,
+      "ccs": 61.14,
+      "occam_eligible": true,
+      "effective_complexity": 2,
+      "nmae_track_a": 0.8213,
+      "nmae_track_b": 0.5193,
+      "optical_nmae_gain_track_a": 0.0,
+      "breakdown": {
+        "D1_track_a_25": 13.52,
+        "D2_track_b_35": 24.04,
+        "D3_robustness_20": 13.58,
+        "D4_optical_value_10": 0.0,
+        "D5_parsimony_10": 10.0
+      },
+      "d3_detail": {
+        "fast_ramp_5": 3.71,
+        "gas_fresh_5": 3.56,
+        "att5_drop_frame_5": 2.93,
+        "shift_and_batch_5": 3.38
+      }
+    }
+  },
+  {
+    "id": "neon_dualfusion_ou_kalman",
+    "name": "Neon DualFusion + OU-Kalman",
+    "team": "Liyang / NeonCat",
+    "category": "Dual-Modal Parsimonious",
+    "uses_optics": true,
+    "uses_o2": true,
+    "n_submodels": 6,
+    "n_stage_knots": 1,
+    "latency_ms_per_frame": 1.6,
+    "track_a_row_mae": [
+      1.589,
+      4.667
+    ],
+    "track_a_heat_mae": [
+      1.592,
+      4.639
+    ],
+    "track_b_row_mae": [
+      1.086,
+      2.807
+    ],
+    "track_b_heat_mae": [
+      1.091,
+      2.827
+    ],
+    "fast_ramp_b_mae": [
+      1.138,
+      2.767
+    ],
+    "gas_fresh_b_mae": [
+      1.092,
+      2.772
+    ],
+    "att5_b_mae": [
+      1.188,
+      3.444
+    ],
+    "phase_shift_b_mae": null,
+    "held_batch_b_mae": null,
+    "no_optics_track_a_mae": [
+      1.678,
+      4.426
+    ],
+    "notes": "Physics-guided O2 prior + spectral residual net (MLP+GBR) + 1D OU-Kalman (tau=90s, 10/10 folds). Clean 6-component architecture.",
+    "score": {
+      "qualified": true,
+      "ccs": 58.39,
+      "occam_eligible": true,
+      "effective_complexity": 6,
+      "nmae_track_a": 0.8246,
+      "nmae_track_b": 0.5263,
+      "optical_nmae_gain_track_a": -0.0057,
+      "breakdown": {
+        "D1_track_a_25": 13.41,
+        "D2_track_b_35": 23.68,
+        "D3_robustness_20": 12.65,
+        "D4_optical_value_10": 0.0,
+        "D5_parsimony_10": 8.65
+      },
+      "d3_detail": {
+        "fast_ramp_5": 3.64,
+        "gas_fresh_5": 3.52,
+        "att5_drop_frame_5": 3.12,
+        "shift_and_batch_5": 2.37
+      }
+    }
+  },
+  {
+    "id": "neon_spec_ensemble",
+    "name": "Neon SpecEnsemble (Pure Optical + 30 s OU-Kalman)",
+    "team": "Liyang / NeonCat",
+    "category": "Pure Optical",
+    "uses_optics": true,
+    "uses_o2": false,
+    "n_submodels": 4,
+    "n_stage_knots": 1,
+    "latency_ms_per_frame": 1.2,
+    "track_a_row_mae": [
+      2.028,
+      5.703
+    ],
+    "track_a_heat_mae": [
+      2.005,
+      5.485
+    ],
+    "track_b_row_mae": [
+      1.486,
+      3.632
+    ],
+    "track_b_heat_mae": [
+      1.488,
+      3.548
+    ],
+    "fast_ramp_b_mae": [
+      1.512,
+      3.798
+    ],
+    "gas_fresh_b_mae": [
+      1.494,
+      3.529
+    ],
+    "att5_b_mae": [
+      1.662,
+      2.748
+    ],
+    "phase_shift_b_mae": null,
+    "held_batch_b_mae": null,
+    "no_optics_track_a_mae": null,
+    "notes": "Zero O2/clock numeric input; 4-model convex ensemble (NN-PLS, HistMLP, Causal-GRU, HistGBR). Strongest pure-optical-only baseline.",
+    "score": {
+      "qualified": true,
+      "ccs": 40.89,
+      "occam_eligible": true,
+      "effective_complexity": 4,
+      "nmae_track_a": 1.0139,
+      "nmae_track_b": 0.6923,
+      "optical_nmae_gain_track_a": 0.0,
+      "breakdown": {
+        "D1_track_a_25": 6.65,
+        "D2_track_b_35": 15.39,
+        "D3_robustness_20": 9.4,
+        "D4_optical_value_10": 0.0,
+        "D5_parsimony_10": 9.46
+      },
+      "d3_detail": {
+        "fast_ramp_5": 2.53,
+        "gas_fresh_5": 2.42,
+        "att5_drop_frame_5": 2.91,
+        "shift_and_batch_5": 1.54
+      }
+    }
+  },
+  {
+    "id": "holdlast_30s",
+    "name": "HoldLast (30 s Naive Probe Hold)",
+    "team": "Benchmark Anchor",
+    "category": "Naive Anchor",
+    "uses_optics": false,
+    "uses_o2": false,
+    "n_submodels": 1,
+    "n_stage_knots": 1,
+    "latency_ms_per_frame": 0.01,
+    "track_a_row_mae": [
+      3.784,
+      11.157
+    ],
+    "track_a_heat_mae": [
+      3.76,
+      11.208
+    ],
+    "track_b_row_mae": [
+      2.317,
+      4.833
+    ],
+    "track_b_heat_mae": [
+      2.31,
+      4.845
+    ],
+    "fast_ramp_b_mae": [
+      2.798,
+      5.589
+    ],
+    "gas_fresh_b_mae": [
+      2.472,
+      4.892
+    ],
+    "att5_b_mae": [
+      2.193,
+      5.34
+    ],
+    "phase_shift_b_mae": null,
+    "held_batch_b_mae": null,
+    "no_optics_track_a_mae": null,
+    "notes": "Universal scale anchor (nMAE = 1.000). Holds last scheduled 30 s reading.",
+    "score": {
+      "qualified": true,
+      "ccs": 10.25,
+      "occam_eligible": true,
+      "effective_complexity": 1,
+      "nmae_track_a": 1.9709,
+      "nmae_track_b": 0.9999,
+      "optical_nmae_gain_track_a": 0.0,
+      "breakdown": {
+        "D1_track_a_25": 0.0,
+        "D2_track_b_35": 0.01,
+        "D3_robustness_20": 0.24,
+        "D4_optical_value_10": 0.0,
+        "D5_parsimony_10": 10.0
+      },
+      "d3_detail": {
+        "fast_ramp_5": 0.0,
+        "gas_fresh_5": 0.07,
+        "att5_drop_frame_5": 0.17,
+        "shift_and_batch_5": 0.0
+      }
+    }
+  }
+]

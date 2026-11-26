@@ -1,0 +1,23 @@
+name: Validate Benchmark & Scoring Engine
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run Causality & Scoring Unit Tests
+        run: python -m unittest tests.test_benchmark -v
+      - name: Run Synthetic Demo Scorer
+        run: python -m benchmark.score_submission --demo
+      - name: Audit Official Leaderboard Math
+        run: python baselines/reference_metrics_audit.py

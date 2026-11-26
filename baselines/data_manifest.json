@@ -1,0 +1,40 @@
+{
+  "benchmark_version": "1.0.0",
+  "dataset_notice": "Raw APMCM 2026 Problem B .xlsb files are NOT redistributed in this public repository. Obtain the official dataset and 2026-11-26 revised Attachment 1 directly from the contest organizers, then verify SHA-256 checksums below before running.",
+  "original_archive_sha256": "d2082e06efdb3ef320b07b33637f11b51c2822f73c8dad04cfc53693684fe5f4",
+  "revised_attachment1_sha256": "8c73aaefadb9c8d8c3f83b193d9b4583dcfdfb239446c69b7eacd4120820783c",
+  "unified_wavelength_grid": {
+    "convention": "6C common intersection w_6c[4:] (zero interpolation for 6C Heats 5-10 after spatial repair of fixed UV hot pixel 383.293 nm at idx 118; monotone PCHIP with extrapolate=False clipped to [0, 65535] for 6B Heats 1-4)",
+    "n_points": 2043,
+    "lambda_min_nm": 340.886,
+    "lambda_max_nm": 1023.303
+  },
+  "primary_benchmark_counts": {
+    "total_raw_rows": 13589,
+    "valid_rows_forward_30s": 12921,
+    "gas_fresh_rows": 5896,
+    "no_long_hold_rows": 12875,
+    "fast_ramp_rows": 3142,
+    "fixed_common_target_rows_fwd_vs_nom": 10548,
+    "att5_fixed_common_target_rows": 427,
+    "scheduled_probe_visits_30s": 263,
+    "raw_rows_per_probe_visit": 51.67
+  },
+  "units": {
+    "CO2": "m^3/s (instantaneous volumetric flow rate per Problem B p.3)",
+    "CO": "m^3/s (instantaneous volumetric flow rate per Problem B p.3)",
+    "O2": "m^3 (cumulative oxygen consumption)"
+  },
+  "heats": [
+    {"heat": 1, "id": "6B03205", "family": "6B", "raw_rows": 1479, "valid_fwd30_rows": 1425, "note": "Official 2026-11-26 revised Attachment 1"},
+    {"heat": 2, "id": "6B03206", "family": "6B", "raw_rows": 1311, "valid_fwd30_rows": 1252},
+    {"heat": 3, "id": "6B03270", "family": "6B", "raw_rows": 1413, "valid_fwd30_rows": 1368},
+    {"heat": 4, "id": "6B03271", "family": "6B", "raw_rows": 1420, "valid_fwd30_rows": 1368},
+    {"heat": 5, "id": "6C02057", "family": "6C", "raw_rows": 775,  "valid_fwd30_rows": 622,  "note": "Severe drop-frame compression (~810 s physical vs 387 s nominal)"},
+    {"heat": 6, "id": "6C02058", "family": "6C", "raw_rows": 1343, "valid_fwd30_rows": 1278, "note": "Local timing gap at seq 193-195"},
+    {"heat": 7, "id": "6C02059", "family": "6C", "raw_rows": 1555, "valid_fwd30_rows": 1485, "note": "Post-blow discontinuity at seq 1435|1436"},
+    {"heat": 8, "id": "6C02060", "family": "6C", "raw_rows": 1373, "valid_fwd30_rows": 1324},
+    {"heat": 9, "id": "6C02107", "family": "6C", "raw_rows": 1459, "valid_fwd30_rows": 1399},
+    {"heat": 10, "id": "6C02108", "family": "6C", "raw_rows": 1461, "valid_fwd30_rows": 1400, "note": "23-row frozen gas hold at seq 672-694 & dust occlusion at seq 683"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "model_name": "Your Model Name (e.g., Physics-Guided Spectral-GP v1)",
+  "author": "Your GitHub Handle / Team Name",
+  "repo_or_pr_url": "https://github.com/yourname/your-solution",
+  "uses_optics": true,
+  "uses_o2": true,
+  "n_submodels": 4,
+  "n_stage_knots": 1,
+  "latency_ms_per_frame": 1.5,
+  "causality_passed": true,
+  "probe_visits_30s": 263,
+  "no_optics_track_a_mae": [1.750, 4.350],
+  "phase_shift_30s_mae": [1.020, 2.650],
+  "held_batch_30s_mae": [1.120, 2.850],
+  "description": "Brief summary of your model architecture, optical features, and feedback filter."
+}
